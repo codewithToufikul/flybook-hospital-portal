@@ -10,6 +10,8 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
   const { register } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [registeredSuccess, setRegisteredSuccess] = useState(false);
+  const [successInfo, setSuccessInfo] = useState<any>(null);
 
   const [formData, setFormData] = useState({
     hospitalName: '',
@@ -38,13 +40,102 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
         ...formData,
         departments: formData.departments.split(',').map((d) => d.trim()),
       };
-      await register(payload);
+      const res: any = await register(payload);
+      if (res?.requiresApproval || res?.hospital?.status === 'pending') {
+        setSuccessInfo(res.hospital);
+        setRegisteredSuccess(true);
+      }
     } catch (err: any) {
       setError(err.message || 'Registration failed.');
     } finally {
       setLoading(false);
     }
   };
+
+  if (registeredSuccess) {
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'radial-gradient(circle at top left, #0d9488 0%, #090d16 55%)',
+          padding: '32px 20px',
+        }}
+      >
+        <div
+          style={{
+            width: '100%',
+            maxWidth: '560px',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-card)',
+            borderRadius: '24px',
+            padding: '36px',
+            boxShadow: 'var(--shadow-xl)',
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: '64px',
+              height: '64px',
+              borderRadius: '50%',
+              background: 'rgba(16, 185, 129, 0.15)',
+              color: '#10b981',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto 20px',
+            }}
+          >
+            <CheckCircle2 size={36} />
+          </div>
+          <h2 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '8px' }}>
+            নিবন্ধন সফল হয়েছে!
+          </h2>
+          <div
+            style={{
+              display: 'inline-block',
+              padding: '4px 12px',
+              background: 'rgba(245, 158, 11, 0.15)',
+              color: '#f59e0b',
+              borderRadius: '20px',
+              fontSize: '12px',
+              fontWeight: 700,
+              marginBottom: '16px',
+            }}
+          >
+            ⏳ Approval Pending
+          </div>
+          <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '24px' }}>
+            <strong>{successInfo?.name}</strong>-এর প্রোফাইল সফলভাবে তৈরি হয়েছে। FlyBook Admin কর্তৃক ভেরিফিকেশন ও অনুমোদন সম্পন্ন হওয়ার সাথে সাথেই আপনি এই পোর্টালে লগইন করতে পারবেন।
+          </p>
+          <div
+            style={{
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: '12px',
+              padding: '16px',
+              textAlign: 'left',
+              fontSize: '12px',
+              marginBottom: '24px',
+            }}
+          >
+            <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>Hospital Code: <strong style={{ color: 'var(--primary-400)' }}>{successInfo?.code}</strong></div>
+            <div style={{ color: 'var(--text-muted)' }}>Admin Email: <strong>{successInfo?.email}</strong></div>
+          </div>
+          <button
+            onClick={onSwitchToLogin}
+            className="btn btn-primary"
+            style={{ width: '100%', padding: '12px', fontSize: '14px' }}
+          >
+            Back to Login
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

@@ -145,8 +145,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <thead>
                 <tr>
                   <th>Ticket No</th>
-                  <th>Patient</th>
-                  <th>Doctor & Dept</th>
+                  <th>Patient Info</th>
+                  <th>Doctor & Chamber</th>
+                  <th>Appointment Slot</th>
                   <th>Counter Fee</th>
                   <th>Status</th>
                   <th style={{ textAlign: 'right' }}>Actions</th>
@@ -155,7 +156,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <tbody>
                 {!stats?.recentTickets || stats.recentTickets.length === 0 ? (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '36px 16px', color: 'var(--text-muted)' }}>
+                    <td colSpan={7} style={{ textAlign: 'center', padding: '36px 16px', color: 'var(--text-muted)' }}>
                       <AlertCircle size={32} style={{ margin: '0 auto 8px', opacity: 0.4 }} />
                       <p>No tickets issued yet today.</p>
                       <p style={{ fontSize: '11px', color: 'var(--text-dim)' }}>
@@ -177,12 +178,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                       <td>
                         <div style={{ fontWeight: 700 }}>{t.userName}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{t.userPhone}</div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>📞 {t.userPhone}</div>
                       </td>
 
                       <td>
                         <div style={{ fontWeight: 600 }}>Dr. {t.doctorName}</div>
                         <div style={{ fontSize: '11px', color: 'var(--text-dim)' }}>{t.department}</div>
+                      </td>
+
+                      <td>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <Calendar size={13} color="var(--primary-500)" />
+                          <span>{t.appointmentDate}</span>
+                        </div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                          <Clock size={12} />
+                          <span>{t.appointmentTime}</span>
+                        </div>
                       </td>
 
                       <td>
@@ -202,10 +214,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         <button
                           onClick={() => onOpenTicket(t)}
                           className="btn btn-secondary btn-sm"
-                          style={{ padding: '5px 10px' }}
+                          style={{ padding: '5px 10px', gap: '4px' }}
                         >
                           <Eye size={13} />
-                          <span>Inspect</span>
+                          <span>Verify & Check-in</span>
                         </button>
                       </td>
                     </tr>

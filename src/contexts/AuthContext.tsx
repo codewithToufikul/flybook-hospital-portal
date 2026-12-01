@@ -7,7 +7,7 @@ interface AuthContextType {
   token: string | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (payload: any) => Promise<void>;
+  register: (payload: any) => Promise<any>;
   logout: () => void;
   updateHospital: (hospital: Hospital) => void;
   theme: 'dark' | 'light';
@@ -75,10 +75,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const register = async (payload: any) => {
     const res = await api.register(payload);
-    if (res.success && res.token && res.hospital) {
-      localStorage.setItem('hospital_portal_token', res.token);
-      setToken(res.token);
-      setHospital(res.hospital);
+    if (res.success) {
+      if (res.token && res.hospital && res.hospital.status === 'approved') {
+        localStorage.setItem('hospital_portal_token', res.token);
+        setToken(res.token);
+        setHospital(res.hospital);
+      }
+      return res;
     } else {
       throw new Error(res.message || 'Registration failed');
     }
