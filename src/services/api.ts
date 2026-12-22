@@ -125,6 +125,57 @@ class ApiService {
     });
     return this.handleResponse<{ hospital: Hospital }>(res);
   }
+
+  // --- 24h Patient Vault Access & Send Report ---
+  async getPatientVault(username: string) {
+    const res = await fetch(
+      `${API_BASE}/api/my-hospital/portal/vault/patient/${encodeURIComponent(username.trim())}`,
+      { headers: this.getHeaders() }
+    );
+    return this.handleResponse<any>(res);
+  }
+
+  async sendReportToVault(payload: {
+    username: string;
+    title: string;
+    description?: string;
+    fileUrl: string;
+    fileType?: string;
+    date?: string;
+  }) {
+    const res = await fetch(`${API_BASE}/api/my-hospital/portal/vault/send-report`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify(payload),
+    });
+    return this.handleResponse<any>(res);
+  }
+
+  async uploadFileToS3(file: File, folder = 'prescriptions/hospital-reports') {
+    const presignRes = await fetch(`${API_BASE}/upload/presigned-url`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fileName: file.name,
+        fileType: file.type || 'application/pdf',
+        folder,
+      }),
+    });
+    const presignData = await presignRes.json();
+    if (!presignRes.ok || !presignData.uploadUrl || !presignData.publicUrl) {
+      throw new Error(presignData.message || 'Failed to get upload URL');
+    }
+
+    const putRes = await fetch(presignData.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': file.type || 'application/pdf' },
+      body: file,
+    });
+    if (!putRes.ok) {
+      throw new Error(`Upload failed with status ${putRes.status}`);
+    }
+    return { url: presignData.publicUrl, fileType: file.type || 'application/pdf' };
+  }
 }
 
 export const api = new ApiService();

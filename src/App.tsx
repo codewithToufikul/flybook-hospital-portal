@@ -11,6 +11,7 @@ import { TicketsPage } from './pages/Tickets/TicketsPage';
 import { DoctorsPage } from './pages/Doctors/DoctorsPage';
 import { ReportsPage } from './pages/Reports/ReportsPage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
+import { PatientVaultPage } from './pages/Vault/PatientVaultPage';
 import { TicketDetailsModal } from './components/tickets/TicketDetailsModal';
 import { QRScannerModal } from './components/tickets/QRScannerModal';
 import { DoctorModal } from './components/doctors/DoctorModal';
@@ -91,6 +92,8 @@ const MainPortal: React.FC = () => {
             }}
           />
         )}
+
+        {currentTab === 'vault' && <PatientVaultPage />}
 
         {currentTab === 'reports' && <ReportsPage />}
 

@@ -10,6 +10,7 @@ import {
   Moon,
   Sun,
   ShieldCheck,
+  FolderLock,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useHospitalSocket } from '../../contexts/HospitalSocketContext';
@@ -32,6 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) =
       badge: unreadAlertCount > 0 ? unreadAlertCount : undefined,
     },
     { id: 'doctors', label: 'Doctor Directory', icon: UserCheck },
+    { id: 'vault', label: 'Patient Vault (24h)', icon: FolderLock },
     { id: 'reports', label: 'Analytics & Reports', icon: BarChart3 },
     { id: 'settings', label: 'Hospital Settings', icon: Settings },
   ];
