@@ -116,7 +116,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <StatCards stats={stats} />
 
       {/* Main Grid: Live Queue & Sidebar Details */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1fr', gap: '24px' }}>
+      <div className="dashboard-grid">
         {/* Left: Live Patient Reception Queue */}
         <div className="panel">
           <div className="panel-header">

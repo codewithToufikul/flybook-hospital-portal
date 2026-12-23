@@ -21,6 +21,7 @@ const MainPortal: React.FC = () => {
   const { hospital, loading } = useAuth();
   const [authView, setAuthView] = useState<'login' | 'register'>('login');
   const [currentTab, setCurrentTab] = useState('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Modal States
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
@@ -58,11 +59,11 @@ const MainPortal: React.FC = () => {
   return (
     <div className="portal-layout">
       {/* Navigation Sidebar */}
-      <Sidebar currentTab={currentTab} setCurrentTab={setCurrentTab} />
+      <Sidebar currentTab={currentTab} setCurrentTab={setCurrentTab} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Content Area */}
       <div className="portal-main">
-        <Header currentTab={currentTab} onSelectTicket={(t) => setSelectedTicket(t)} />
+        <Header currentTab={currentTab} onSelectTicket={(t) => setSelectedTicket(t)} onMenuClick={() => setSidebarOpen(true)} />
 
         {/* Tab Pages */}
         {currentTab === 'dashboard' && (

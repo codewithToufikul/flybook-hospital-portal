@@ -163,7 +163,7 @@ export const TicketsPage: React.FC<TicketsPageProps> = ({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search ticket, patient, phone..."
                 className="form-input"
-                style={{ padding: '6px 12px', fontSize: '12px', width: '220px' }}
+                style={{ padding: '6px 12px', fontSize: '12px', width: 'min(220px, 52vw)' }}
               />
               <button type="submit" className="btn btn-secondary btn-sm">
                 <Search size={14} />

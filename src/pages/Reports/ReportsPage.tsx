@@ -84,7 +84,7 @@ export const ReportsPage: React.FC = () => {
         <div className="stat-card">
           <div className="stat-card-header">
             <span className="stat-card-title">Total Discounts Subsidized</span>
-            <div className="stat-card-icon" style={{ background: 'rgba(13, 148, 136, 0.1)', color: '#0d9488' }}>
+            <div className="stat-card-icon" style={{ background: 'rgba(13, 148, 136, 0.1)', color: '#1450b4' }}>
               <Percent size={20} />
             </div>
           </div>

@@ -13,7 +13,7 @@ export const StatCards: React.FC<StatCardsProps> = ({ stats }) => {
       value: stats?.todayTicketsCount || 0,
       sub: `${stats?.arrivedCount || 0} arrived in hospital today`,
       icon: CalendarCheck,
-      color: '#0d9488',
+      color: '#1450b4',
       bg: 'rgba(13, 148, 136, 0.1)',
     },
     {

@@ -43,7 +43,7 @@ export const Login: React.FC<LoginProps> = ({ onSwitchToRegister }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at top left, #0d9488 0%, #090d16 55%)',
+        background: 'radial-gradient(circle at top left, #1450b4 0%, #090d16 55%)',
         padding: '24px',
       }}
     >
@@ -54,7 +54,7 @@ export const Login: React.FC<LoginProps> = ({ onSwitchToRegister }) => {
           background: 'var(--bg-card)',
           border: '1px solid var(--border-card)',
           borderRadius: '24px',
-          padding: '36px',
+          padding: 'clamp(20px, 5vw, 36px)',
           boxShadow: 'var(--shadow-xl)',
           backdropFilter: 'blur(20px)',
         }}

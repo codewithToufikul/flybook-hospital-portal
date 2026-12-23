@@ -121,7 +121,7 @@ export const TicketDetailsModal: React.FC<TicketDetailsModalProps> = ({
             <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: '8px' }}>
               Patient Information
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-grid-2">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <User size={16} color="var(--primary-500)" />
                 <div>
@@ -152,7 +152,7 @@ export const TicketDetailsModal: React.FC<TicketDetailsModalProps> = ({
             <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: '8px' }}>
               Appointment & Doctor
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-grid-2">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Stethoscope size={16} color="var(--indigo-500)" />
                 <div>

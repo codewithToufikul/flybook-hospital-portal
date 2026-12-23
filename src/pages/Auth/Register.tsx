@@ -60,7 +60,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'radial-gradient(circle at top left, #0d9488 0%, #090d16 55%)',
+          background: 'radial-gradient(circle at top left, #1450b4 0%, #090d16 55%)',
           padding: '32px 20px',
         }}
       >
@@ -71,7 +71,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
             background: 'var(--bg-card)',
             border: '1px solid var(--border-card)',
             borderRadius: '24px',
-            padding: '36px',
+            padding: 'clamp(20px, 5vw, 36px)',
             boxShadow: 'var(--shadow-xl)',
             textAlign: 'center',
           }}
@@ -144,7 +144,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at top left, #0d9488 0%, #090d16 55%)',
+        background: 'radial-gradient(circle at top left, #1450b4 0%, #090d16 55%)',
         padding: '32px 20px',
       }}
     >
@@ -155,7 +155,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
           background: 'var(--bg-card)',
           border: '1px solid var(--border-card)',
           borderRadius: '24px',
-          padding: '36px',
+          padding: 'clamp(20px, 5vw, 36px)',
           boxShadow: 'var(--shadow-xl)',
           backdropFilter: 'blur(20px)',
         }}
@@ -224,7 +224,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
         )}
 
         <form onSubmit={handleSubmit}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">Hospital / Clinic Full Name *</label>
               <input
@@ -249,7 +249,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">Official Email *</label>
               <input
@@ -275,7 +275,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">Contact / Hotline Phone</label>
               <input
@@ -317,7 +317,7 @@ export const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">Default FlyBook Discount (%)</label>
               <input

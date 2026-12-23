@@ -120,7 +120,7 @@ export const PatientVaultPage: React.FC = () => {
       {/* Username Lookup */}
       <div className="panel" style={{ padding: '20px', marginBottom: '20px' }}>
         <form onSubmit={handleLookup} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: '240px', position: 'relative' }}>
+          <div style={{ flex: '1 1 220px', minWidth: 0, position: 'relative' }}>
             <Search
               size={16}
               style={{
@@ -169,7 +169,7 @@ export const PatientVaultPage: React.FC = () => {
       </div>
 
       {vaultData && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+        <div className="vault-grid">
           {/* Left: Patient Info & Permanent Vault */}
           <div className="panel" style={{ padding: '20px' }}>
             <div

@@ -139,7 +139,7 @@ export const DoctorModal: React.FC<DoctorModalProps> = ({ doctor, onClose, onSav
               </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">Doctor Name *</label>
                 <input
@@ -165,7 +165,7 @@ export const DoctorModal: React.FC<DoctorModalProps> = ({ doctor, onClose, onSav
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">Degrees & Qualifications</label>
                 <input
@@ -190,7 +190,7 @@ export const DoctorModal: React.FC<DoctorModalProps> = ({ doctor, onClose, onSav
             </div>
 
             {/* Fees */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">Regular Consultation Fee (৳)</label>
                 <input
@@ -218,7 +218,7 @@ export const DoctorModal: React.FC<DoctorModalProps> = ({ doctor, onClose, onSav
             </div>
 
             {/* Visiting Days & Hours */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">Visiting Hours</label>
                 <input

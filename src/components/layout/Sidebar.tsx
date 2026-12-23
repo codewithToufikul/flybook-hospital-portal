@@ -18,9 +18,11 @@ import { useHospitalSocket } from '../../contexts/HospitalSocketContext';
 interface SidebarProps {
   currentTab: string;
   setCurrentTab: (tab: string) => void;
+  open?: boolean;
+  onClose?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, open, onClose }) => {
   const { hospital, logout, theme, toggleTheme } = useAuth();
   const { unreadAlertCount } = useHospitalSocket();
 
@@ -39,7 +41,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) =
   ];
 
   return (
-    <aside className="portal-sidebar">
+    <>
+      {open && <div className="sidebar-overlay" onClick={onClose} />}
+      <aside className={`portal-sidebar ${open ? 'open' : ''}`}>
       {/* Brand Header */}
       <div className="sidebar-brand">
         <div className="brand-icon-box">
@@ -71,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) =
           return (
             <button
               key={item.id}
-              onClick={() => setCurrentTab(item.id)}
+              onClick={() => { setCurrentTab(item.id); onClose?.(); }}
               className={`nav-item ${isActive ? 'active' : ''}`}
             >
               <Icon size={18} />
@@ -104,6 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) =
           <span>Logout</span>
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 };

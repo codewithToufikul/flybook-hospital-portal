@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Sparkles,
+  Menu,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useHospitalSocket } from '../../contexts/HospitalSocketContext';
@@ -15,9 +16,10 @@ import { Ticket } from '../../types';
 interface HeaderProps {
   currentTab: string;
   onSelectTicket?: (ticket: Ticket) => void;
+  onMenuClick?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) => {
+export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket, onMenuClick }) => {
   const { hospital } = useAuth();
   const {
     isConnected,
@@ -67,6 +69,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) =>
     <header className="portal-header">
       {/* Title */}
       <div className="header-left">
+        <button className="btn-icon hamburger-btn" onClick={onMenuClick} title="Open menu" aria-label="Open menu">
+          <Menu size={20} />
+        </button>
         <div className="header-page-title">
           <h2>{title}</h2>
           <p>{sub}</p>
@@ -78,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) =>
         {/* Realtime Live Socket Status */}
         <div className={`socket-status-pill ${isConnected ? '' : 'disconnected'}`}>
           <div className="pulse-dot" />
-          <span>{isConnected ? 'Live Connected' : 'Reconnecting...'}</span>
+          <span className="socket-status-text">{isConnected ? 'Live Connected' : 'Reconnecting...'}</span>
         </div>
 
         {/* Sound Toggle Button */}
@@ -87,13 +92,13 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) =>
           className="btn-icon"
           title={soundEnabled ? 'Mute sound alerts' : 'Enable sound alerts for new tickets'}
         >
-          {soundEnabled ? <Volume2 size={18} color="#0d9488" /> : <VolumeX size={18} />}
+          {soundEnabled ? <Volume2 size={18} color="#1450b4" /> : <VolumeX size={18} />}
         </button>
 
         {/* Test Chime Button */}
         <button
           onClick={playTestChime}
-          className="btn-icon"
+          className="btn-icon header-hide-sm"
           title="Test Alert Chime Sound"
         >
           <Sparkles size={16} />
@@ -123,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) =>
                 position: 'absolute',
                 top: '50px',
                 right: '0',
-                width: '380px',
+                width: 'min(380px, calc(100vw - 24px))',
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-card)',
                 borderRadius: '16px',
@@ -143,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) =>
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Radio size={16} color="#0d9488" />
+                  <Radio size={16} color="#1450b4" />
                   <strong style={{ fontSize: '14px' }}>Live Incoming Alerts</strong>
                 </div>
                 {incomingAlerts.length > 0 && (
@@ -238,7 +243,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTicket }) =>
           >
             {hospital?.name?.charAt(0) || 'H'}
           </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div className="header-admin-name" style={{ fontSize: '12px', fontWeight: 700, maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {hospital?.adminName || 'Hospital Admin'}
           </div>
         </div>

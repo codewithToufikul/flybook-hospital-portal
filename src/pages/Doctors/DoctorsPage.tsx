@@ -110,7 +110,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({ onOpenDoctorModal }) =
 
       {/* Search Bar */}
       <div className="panel" style={{ padding: '16px 20px', marginBottom: '24px' }}>
-        <div style={{ maxWidth: '400px', position: 'relative' }}>
+        <div style={{ maxWidth: '400px', width: '100%', position: 'relative' }}>
           <input
             type="text"
             value={search}
@@ -140,7 +140,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({ onOpenDoctorModal }) =
           </p>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+        <div className="doctor-grid">
           {filteredDoctors.map((doc) => (
             <div
               key={doc._id}
